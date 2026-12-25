@@ -1,0 +1,6 @@
+{
+	"email_cc": {
+		"type": "string",
+		"value": "datageekprobe@gmail.com"
+	}
+}

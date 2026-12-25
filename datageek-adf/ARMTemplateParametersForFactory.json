@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "datageek-adf"
+		},
+		"datageek_ls1_password": {
+			"value": ""
+		},
+		"datageek_blob_ls_properties_typeProperties_url": {
+			"value": "https://datageekdatalakestorage.dfs.core.windows.net/"
+		},
+		"datageek_ls1_properties_typeProperties_server": {
+			"value": "datageek-sqlserver.database.windows.net"
+		},
+		"datageek_ls1_properties_typeProperties_database": {
+			"value": "datageek-sqlserverdb"
+		},
+		"datageek_ls1_properties_typeProperties_userName": {
+			"value": "datageek_sqladmin"
+		},
+		"tgr_event_simple_properties_filecopy_event_pipeline_parameters_file_name": {
+			"value": "@triggerBody().fileName"
+		},
+		"tgr_event_simple_properties_typeProperties_scope": {
+			"value": "/subscriptions/509dbd58-5845-4cf4-8c4f-6d450f2496ad/resourceGroups/test_rg/providers/Microsoft.Storage/storageAccounts/datageekdatalakestorage"
+		}
+	}
+}

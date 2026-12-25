@@ -1,0 +1,91 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "datageek-adf"
+		},
+		"datageek_ls1_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'datageek_ls1'"
+		},
+		"datageek_blob_ls_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://datageekdatalakestorage.dfs.core.windows.net/"
+		},
+		"datageek_ls1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "datageek-sqlserver.database.windows.net"
+		},
+		"datageek_ls1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "datageek-sqlserverdb"
+		},
+		"datageek_ls1_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "datageek_sqladmin"
+		},
+		"tgr_event_simple_properties_filecopy_event_pipeline_parameters_file_name": {
+			"type": "string",
+			"defaultValue": "@triggerBody().fileName"
+		},
+		"tgr_event_simple_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/509dbd58-5845-4cf4-8c4f-6d450f2496ad/resourceGroups/test_rg/providers/Microsoft.Storage/storageAccounts/datageekdatalakestorage"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "datageek-adf_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"datageek_ls1_password": {
+						"value": "[parameters('datageek_ls1_password')]"
+					},
+					"datageek_blob_ls_properties_typeProperties_url": {
+						"value": "[parameters('datageek_blob_ls_properties_typeProperties_url')]"
+					},
+					"datageek_ls1_properties_typeProperties_server": {
+						"value": "[parameters('datageek_ls1_properties_typeProperties_server')]"
+					},
+					"datageek_ls1_properties_typeProperties_database": {
+						"value": "[parameters('datageek_ls1_properties_typeProperties_database')]"
+					},
+					"datageek_ls1_properties_typeProperties_userName": {
+						"value": "[parameters('datageek_ls1_properties_typeProperties_userName')]"
+					},
+					"tgr_event_simple_properties_filecopy_event_pipeline_parameters_file_name": {
+						"value": "[parameters('tgr_event_simple_properties_filecopy_event_pipeline_parameters_file_name')]"
+					},
+					"tgr_event_simple_properties_typeProperties_scope": {
+						"value": "[parameters('tgr_event_simple_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
