@@ -347,6 +347,7 @@
 					},
 					{
 						"name": "Get list of files",
+						"description": "Get list of files",
 						"type": "GetMetadata",
 						"dependsOn": [],
 						"policy": {
@@ -381,6 +382,7 @@
 					},
 					{
 						"name": "ForEach1",
+						"description": "ForEach1",
 						"type": "ForEach",
 						"state": "Inactive",
 						"onInactiveMarkAs": "Succeeded",
@@ -441,6 +443,7 @@
 					},
 					{
 						"name": "Filter1",
+						"description": "Filter1",
 						"type": "Filter",
 						"dependsOn": [
 							{
@@ -625,6 +628,7 @@
 					},
 					{
 						"name": "Read Watermark",
+						"description": "Read Watermark Description",
 						"type": "Lookup",
 						"dependsOn": [],
 						"policy": {
