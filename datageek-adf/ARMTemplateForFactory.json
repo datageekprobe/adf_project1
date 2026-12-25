@@ -7,10 +7,6 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "datageek-adf"
 		},
-		"datageek_ls1_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'datageek_ls1'"
-		},
 		"datageek_blob_ls_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://datageekdatalakestorage.dfs.core.windows.net/"
@@ -34,6 +30,10 @@
 		"tgr_event_simple_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/509dbd58-5845-4cf4-8c4f-6d450f2496ad/resourceGroups/test_rg/providers/Microsoft.Storage/storageAccounts/datageekdatalakestorage"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://adfproject1.vault.azure.net/"
 		}
 	},
 	"variables": {
@@ -1387,12 +1387,18 @@
 					"authenticationType": "SQL",
 					"userName": "[parameters('datageek_ls1_properties_typeProperties_userName')]",
 					"password": {
-						"type": "SecureString",
-						"value": "[parameters('datageek_ls1_password')]"
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "AzureKeyVault1",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "sqlserverdb-adfproject1"
 					}
 				}
 			},
-			"dependsOn": []
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/AzureKeyVault1')]"
+			]
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/tgr_event_simple')]",
@@ -1426,6 +1432,19 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/filecopy_event_pipeline')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/AzureKeyVault1')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('AzureKeyVault1_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
 		}
 	]
 }

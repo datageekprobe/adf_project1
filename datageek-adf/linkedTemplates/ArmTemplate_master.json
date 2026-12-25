@@ -7,10 +7,6 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "datageek-adf"
 		},
-		"datageek_ls1_password": {
-			"type": "secureString",
-			"metadata": "Secure string for 'password' of 'datageek_ls1'"
-		},
 		"datageek_blob_ls_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://datageekdatalakestorage.dfs.core.windows.net/"
@@ -34,6 +30,10 @@
 		"tgr_event_simple_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/509dbd58-5845-4cf4-8c4f-6d450f2496ad/resourceGroups/test_rg/providers/Microsoft.Storage/storageAccounts/datageekdatalakestorage"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://adfproject1.vault.azure.net/"
 		},
 		"containerUri": {
 			"type": "string",
@@ -62,11 +62,11 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
-					"datageek_ls1_password": {
-						"value": "[parameters('datageek_ls1_password')]"
-					},
 					"datageek_blob_ls_properties_typeProperties_url": {
 						"value": "[parameters('datageek_blob_ls_properties_typeProperties_url')]"
+					},
+					"AzureKeyVault1_properties_typeProperties_baseUrl": {
+						"value": "[parameters('AzureKeyVault1_properties_typeProperties_baseUrl')]"
 					},
 					"datageek_ls1_properties_typeProperties_server": {
 						"value": "[parameters('datageek_ls1_properties_typeProperties_server')]"

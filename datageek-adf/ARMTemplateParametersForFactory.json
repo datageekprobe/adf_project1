@@ -5,9 +5,6 @@
 		"factoryName": {
 			"value": "datageek-adf"
 		},
-		"datageek_ls1_password": {
-			"value": ""
-		},
 		"datageek_blob_ls_properties_typeProperties_url": {
 			"value": "https://datageekdatalakestorage.dfs.core.windows.net/"
 		},
@@ -25,6 +22,9 @@
 		},
 		"tgr_event_simple_properties_typeProperties_scope": {
 			"value": "/subscriptions/509dbd58-5845-4cf4-8c4f-6d450f2496ad/resourceGroups/test_rg/providers/Microsoft.Storage/storageAccounts/datageekdatalakestorage"
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://adfproject1.vault.azure.net/"
 		}
 	}
 }
