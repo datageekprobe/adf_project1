@@ -1,0 +1,12 @@
+{
+	"name": "datageek_blob_ls",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"description": "datageek_blob_ls",
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://datageekdatalakestorage.dfs.core.windows.net/"
+		}
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"name": "datageek_dataset_sqlserver",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "datageek_ls1",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"schema": {
+				"type": "String",
+				"defaultValue": "dbo"
+			},
+			"table_name": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": {
+				"value": "@dataset().table_name",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
